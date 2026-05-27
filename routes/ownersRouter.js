@@ -1,8 +1,37 @@
+require('dotenv').config();
 const express = require('express')
 const router = express.Router();
+const ownerModel =require("../models/owner-model");
 
-router.get("/",function(req,res){
-    res.send("HELLO BABY")
+
+if(process.env.NODE_ENV ==="development"){
+  router.post("/create",async function(req,res){
+    let owners = await ownerModel.find();
+    if(owners.length > 0){
+         return res
+    .status(500)
+    .send("You Dont have to permission to create a new owner");
+    }
+    
+    let{fullname,email,password}=req.body
+    let createdOwner = await ownerModel.create({
+        fullname,
+        email,
+        password
+    })
+    res.status(201).send(createdOwner)
+});
+}
+
+router.get("/admin",function(req,res){
+   let success = req.flash("Success")
+    res.render("createproducts",{success})
 })
+// console.log(process.env.NODE_ENV);
+
+
+
+
+
 
 module.exports = router;

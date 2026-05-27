@@ -1,0 +1,234 @@
+<%- include('./partials/header') %>
+
+<div class="w-full min-h-screen bg-zinc-100 p-10">
+
+    <div class="max-w-6xl mx-auto">
+
+        <!-- PAGE TITLE -->
+        <div class="mb-10">
+
+            <center>
+                <h1 class="text-5xl font-bold">
+                My Account
+            </h1> 
+            
+
+            <p class="text-zinc-500 mt-2 text-lg">
+                Manage your profile and account details
+            </p>
+            </center>
+        </div>
+
+        <div class="grid grid-cols-12 gap-8">
+
+            <!-- LEFT PROFILE CARD -->
+            <div class="col-span-4">
+
+                <div class="bg-white rounded-3xl shadow-lg p-8">
+
+                    <!-- PROFILE IMAGE -->
+                    <div class="flex flex-col items-center">
+
+                        <div class="w-36 h-36 rounded-full bg-black text-white flex items-center justify-center text-5xl font-bold">
+
+                            <%= user.fullname.charAt(0).toUpperCase() %>
+
+                        </div>
+
+                        <h2 class="text-3xl font-bold mt-5">
+                            <%= user.fullname %>
+                        </h2>
+
+                        <p class="text-zinc-500 mt-1">
+                            <%= user.email %>
+                        </p>
+
+                    </div>
+
+                    <!-- ACCOUNT STATS -->
+                    <div class="mt-10 flex flex-col gap-5">
+
+                        <div class="flex items-center justify-between bg-zinc-100 rounded-xl px-5 py-4">
+
+                            <span class="text-lg font-medium">
+                                Cart Items
+                            </span>
+
+                            <span class="font-bold text-xl">
+                                <%= user.cart.length %>
+                            </span>
+
+                        </div>
+
+                        <div class="flex items-center justify-between bg-zinc-100 rounded-xl px-5 py-4">
+
+                            <span class="text-lg font-medium">
+                                Account Type
+                            </span>
+
+                            <span class="font-semibold text-green-600">
+                                Customer
+                            </span>
+
+                        </div>
+
+                        <div class="flex items-center justify-between bg-zinc-100 rounded-xl px-5 py-4">
+
+                            <span class="text-lg font-medium">
+                                Status
+                            </span>
+
+                            <span class="font-semibold text-green-600">
+                                Active
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <!-- LOGOUT BUTTON -->
+                    <a 
+                        href="/logout"
+                        class="w-full mt-8 bg-black text-white py-4 rounded-xl flex items-center justify-center text-lg font-semibold hover:bg-zinc-800 duration-200"
+                    >
+                        Logout
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- RIGHT DETAILS SECTION -->
+            <div class="col-span-8">
+
+                <div class="bg-white rounded-3xl shadow-lg p-10">
+
+                    <h2 class="text-3xl font-bold mb-8">
+                        Personal Information
+                    </h2>
+
+                    <div class="grid grid-cols-2 gap-8">
+
+                        <!-- FULL NAME -->
+                        <div>
+
+                            <label class="text-zinc-500 text-sm">
+                                Full Name
+                            </label>
+
+                            <div class="mt-2 border rounded-xl px-5 py-4 text-lg font-medium">
+
+                                <%= user.fullname %>
+
+                            </div>
+
+                        </div>
+
+                        <!-- EMAIL -->
+                        <div>
+
+                            <label class="text-zinc-500 text-sm">
+                                Email Address
+                            </label>
+
+                            <div class="mt-2 border rounded-xl px-5 py-4 text-lg font-medium">
+
+                                <%= user.email %>
+
+                            </div>
+
+                        </div>
+
+                        <!-- USER ID -->
+                        <div>
+
+                            <label class="text-zinc-500 text-sm">
+                                User ID
+                            </label>
+
+                            <div class="mt-2 border rounded-xl px-5 py-4 text-lg font-medium truncate">
+
+                                <%= user._id %>
+
+                            </div>
+
+                        </div>
+
+                        <!-- TOTAL PRODUCTS -->
+                        <div>
+
+                            <label class="text-zinc-500 text-sm">
+                                Products In Cart
+                            </label>
+
+                            <div class="mt-2 border rounded-xl px-5 py-4 text-lg font-medium">
+
+                                <%= user.cart.length %>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- RECENT ACTIVITY -->
+                    <div class="mt-12">
+
+                        <h3 class="text-2xl font-bold mb-5">
+                            Recent Cart Products
+                        </h3>
+
+                        <div class="flex flex-col gap-4">
+
+                            <% user.cart.forEach(function(product){ %>
+
+                                <div class="flex items-center justify-between border rounded-2xl px-5 py-4">
+
+                                    <div class="flex items-center gap-4">
+
+                                        <div class="w-16 h-16 rounded-xl overflow-hidden bg-zinc-100 flex items-center justify-center">
+
+                                            <img 
+                                                class="h-12 object-contain"
+                                                src="data:image/jpeg;base64,<%= product.image.toString('base64') %>"
+                                            >
+
+                                        </div>
+
+                                        <div>
+
+                                            <h4 class="text-lg font-semibold">
+                                                <%= product.name %>
+                                            </h4>
+
+                                            <p class="text-zinc-500">
+                                                ₹ <%= product.price %>
+                                            </p>
+
+                                        </div>
+
+                                    </div>
+
+                                    <span class="text-green-600 font-semibold">
+                                        In Cart
+                                    </span>
+
+                                </div>
+
+                            <% }) %>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<%- include('./partials/footer') %>

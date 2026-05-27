@@ -1,0 +1,172 @@
+<%- include('./partials/header') %>
+
+<div class="w-full min-h-screen bg-zinc-100 p-10">
+
+    <div class="max-w-7xl mx-auto flex gap-8">
+
+        <!-- LEFT CART SECTION -->
+        <div class="w-[65%]">
+
+            <h1 class="text-4xl font-bold mb-8">Shopping Cart</h1>
+
+            <div class="flex flex-col gap-6">
+
+                <% user.cart.forEach(function(product){ %>
+
+                    <div class="w-full bg-white rounded-2xl shadow-md overflow-hidden flex">
+
+                        <!-- IMAGE -->
+                        <div class="w-[35%] flex items-center justify-center p-5 bg-[<%= product.bgcolor %>]">
+
+                            <img 
+                                class="h-56 object-contain hover:scale-105 duration-300"
+                                src="data:image/jpeg;base64,<%= product.image.toString('base64') %>"
+                                alt=""
+                            >
+
+                        </div>
+
+                        <!-- DETAILS -->
+                        <div class="w-[65%] p-6 flex flex-col justify-between">
+
+                            <div>
+
+                                <div class="flex items-start justify-between">
+
+                                    <div>
+
+                                        <h2 class="text-3xl font-semibold">
+                                            <%= product.name %>
+                                        </h2>
+
+                                        <p class="text-zinc-500 mt-2">
+                                            Premium Quality Product
+                                        </p>
+
+                                    </div>
+
+                                    <h3 class="text-2xl font-bold text-green-600">
+                                        ₹ <%= product.price %>
+                                    </h3>
+
+                                </div>
+
+                                <div class="mt-5 flex items-center gap-3">
+
+                                    <div class="flex items-center border rounded-lg overflow-hidden">
+
+                                        <button class="px-4 py-2 bg-zinc-100 hover:bg-zinc-200">
+                                            -
+                                        </button>
+
+                                        <span class="px-5 py-2 font-semibold">
+                                            1
+                                        </span>
+
+                                        <button class="px-4 py-2 bg-zinc-100 hover:bg-zinc-200">
+                                            +
+                                        </button>
+
+                                    </div>
+
+                                  <a 
+   href="/removefromcart/<%= product._id %>"
+   class="px-5 py-2 bg-red-500 text-white rounded-lg"
+>
+   Remove
+</a>
+                                </div>
+
+                            </div>
+
+                            <div class="mt-6 flex items-center justify-between">
+
+                                <div class="flex gap-2">
+
+                                    <span class="px-3 py-1 rounded-full text-sm bg-zinc-200">
+                                        Free Delivery
+                                    </span>
+
+                                    <span class="px-3 py-1 rounded-full text-sm bg-green-100 text-green-700">
+                                        In Stock
+                                    </span>
+
+                                </div>
+
+                                <h4 class="text-lg font-medium text-zinc-600">
+                                    Discount: ₹ <%=  totalDiscount %>
+                                </h4>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                <% }) %>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT SUMMARY SECTION -->
+        <div class="w-[35%]">
+
+            <div class="bg-white rounded-2xl shadow-md p-8 sticky top-10">
+
+                <h2 class="text-3xl font-bold mb-8">
+                    Price Details
+                </h2>
+
+                <div class="space-y-5 text-lg">
+
+                    <div class="flex justify-between">
+                        <span>Total Items</span>
+                        <span><%= user.cart.length %></span>
+                    </div>
+
+                    <div class="flex justify-between">
+                        <span>Total MRP</span>
+                        <span>₹ <%= totalMRP %></span>
+                    </div>
+
+                    <div class="flex justify-between text-green-600">
+                        <span>Discount</span>
+                        <span>
+                            - ₹ 
+                            <%= user.cart.reduce((acc,item)=>acc+item.discount,0) %>
+                        </span>
+                    </div>
+
+                    <div class="flex justify-between">
+                        <span>Shipping Fee</span>
+                        <span class="text-green-600">₹ <%= shippingFee %></span>
+                    </div>
+
+                    <div class="w-full h-[1px] bg-zinc-300"></div>
+
+                    <div class="flex justify-between text-2xl font-bold">
+
+                        <span>Total Amount</span>
+
+                        <span class="text-green-600">
+                           ₹ <%= finalBill %>
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <button class="w-full mt-8 py-4 rounded-xl bg-black text-white text-lg font-semibold hover:bg-zinc-800 duration-200">
+                    Proceed To Checkout
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<%- include('./partials/footer') %>
